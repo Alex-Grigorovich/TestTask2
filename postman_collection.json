@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Developer Landing Backend API",
+    "_postman_id": "b6f2b8b0-6e2a-4f6a-9a7a-developer-landing-backend",
+    "description": "REST API for a developer's portfolio landing page: contact form with AI-powered sentiment/category analysis, health check and usage metrics. See README.md for full documentation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/health", "host": ["{{baseUrl}}"], "path": ["api", "health"] },
+        "description": "Returns overall service status plus the state of the AI provider, SMTP and file storage dependencies."
+      }
+    },
+    {
+      "name": "Metrics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/metrics", "host": ["{{baseUrl}}"], "path": ["api", "metrics"] },
+        "description": "Aggregated, file-backed statistics about contact-form usage (submissions, rate limiting, AI fallback rate, e-mail delivery)."
+      }
+    },
+    {
+      "name": "Submit Contact Form (valid)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ivan Petrov\",\n  \"phone\": \"+12025550123\",\n  \"email\": \"ivan@example.com\",\n  \"comment\": \"I would like to discuss a freelance project with you, your portfolio looks great!\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/contact", "host": ["{{baseUrl}}"], "path": ["api", "contact"] },
+        "description": "Submits a valid contact form. Expected response: 201 Created with AI insights (sentiment + category) and e-mail delivery status."
+      }
+    },
+    {
+      "name": "Submit Contact Form (negative comment)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Anna Smith\",\n  \"phone\": \"+442071838750\",\n  \"email\": \"anna@example.com\",\n  \"comment\": \"I am very disappointed, the previous website you built for me is broken and full of bugs.\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/contact", "host": ["{{baseUrl}}"], "path": ["api", "contact"] },
+        "description": "Demonstrates AI/heuristic negative sentiment + complaint classification."
+      }
+    },
+    {
+      "name": "Submit Contact Form (validation error)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"A1\",\n  \"phone\": \"abc\",\n  \"email\": \"not-an-email\",\n  \"comment\": \"hi\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/contact", "host": ["{{baseUrl}}"], "path": ["api", "contact"] },
+        "description": "Deliberately invalid payload. Expected response: 422 Unprocessable Content with a per-field list of validation errors."
+      }
+    },
+    {
+      "name": "Submit Contact Form (rate limit demo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rate Limit Test\",\n  \"phone\": \"+12025550123\",\n  \"email\": \"rate-limit-test@example.com\",\n  \"comment\": \"Sending this request repeatedly to trigger the rate limiter.\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/contact", "host": ["{{baseUrl}}"], "path": ["api", "contact"] },
+        "description": "Send this request more than RATE_LIMIT_MAX_REQUESTS times within RATE_LIMIT_WINDOW_SECONDS (defaults: 5 requests / 600s) from the same client to receive a 429 Too Many Requests response."
+      }
+    },
+    {
+      "name": "Swagger UI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/docs", "host": ["{{baseUrl}}"], "path": ["docs"] },
+        "description": "Interactive OpenAPI documentation (Swagger UI)."
+      }
+    },
+    {
+      "name": "OpenAPI Schema (JSON)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/openapi.json", "host": ["{{baseUrl}}"], "path": ["openapi.json"] },
+        "description": "Raw OpenAPI 3.x schema, importable into other tools."
+      }
+    }
+  ]
+}

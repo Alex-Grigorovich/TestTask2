@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>John Doe — Full-Stack Developer</title>
+<meta name="description" content="Портфолио full-stack разработчика: услуги, проекты и форма обратной связи." />
+<link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">John<span>Doe</span></a>
+      <nav class="nav">
+        <a href="#about">О себе</a>
+        <a href="#skills">Навыки</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contact" class="nav-cta">Связаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="top" class="hero container">
+      <p class="hero-eyebrow">Full-Stack Developer</p>
+      <h1>Создаю быстрые и надёжные <span class="accent">backend-системы</span> с чистой архитектурой</h1>
+      <p class="hero-subtitle">
+        Python / FastAPI, PHP, REST API, интеграция AI-инструментов. Помогаю превращать идеи
+        в стабильные продукты — от проектирования API до продакшена.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Обсудить проект</a>
+        <a href="/docs" class="btn btn-ghost" target="_blank" rel="noopener">API документация (Swagger)</a>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2 class="section-title">О себе</h2>
+      <p class="section-text">
+        Разрабатываю backend-сервисы: проектирую REST API, работаю с базами данных и файловым
+        хранилищем, интегрирую AI-инструменты (OpenAI/Anthropic) в реальные бизнес-процессы —
+        от анализа обращений клиентов до автоматизации ответов. Уделяю внимание архитектуре,
+        обработке ошибок, логированию и безопасности.
+      </p>
+    </section>
+
+    <section id="skills" class="section container">
+      <h2 class="section-title">Навыки</h2>
+      <div class="skills-grid">
+        <div class="skill-card"><h3>Backend</h3><p>Python, FastAPI, PHP, Laravel, REST API, слоистая архитектура</p></div>
+        <div class="skill-card"><h3>AI-интеграция</h3><p>OpenAI API, промпт-инжиниринг, graceful fallback</p></div>
+        <div class="skill-card"><h3>Инфраструктура</h3><p>Docker, CI/CD, логирование, rate limiting, .env-конфигурация</p></div>
+        <div class="skill-card"><h3>Данные</h3><p>PostgreSQL, SQLite, файловое хранилище (JSON/JSONL)</p></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <h2 class="section-title">Проекты</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Contact API + AI Insights</h3>
+          <p>Этот самый сервис: форма обратной связи с анализом тональности и классификацией обращений через AI.</p>
+          <a href="/docs" target="_blank" rel="noopener">Swagger →</a>
+        </div>
+        <div class="project-card">
+          <h3>Другие проекты</h3>
+          <p>Портфолио, интеграции с платёжными системами, микросервисы — по запросу.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2 class="section-title">Связаться со мной</h2>
+      <p class="section-text">Заполните форму — я отвечу вам на почту в ближайшее время.</p>
+
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="form-row">
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" placeholder="Иван Петров" required minlength="2" maxlength="100" />
+          <span class="field-error" data-error-for="name"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="+1 202 555 0123" required />
+          <span class="field-error" data-error-for="phone"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="ivan@example.com" required />
+          <span class="field-error" data-error-for="email"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="comment">Сообщение</label>
+          <textarea id="comment" name="comment" rows="5" placeholder="Расскажите о вашем проекте..." required minlength="5" maxlength="2000"></textarea>
+          <span class="field-error" data-error-for="comment"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn">
+          <span class="btn-label">Отправить сообщение</span>
+        </button>
+
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>&copy; <span id="year"></span> John Doe. Тестовое задание — backend-сервис с AI-интеграцией.</p>
+  </footer>
+
+  <script src="/assets/script.js"></script>
+</body>
+</html>
